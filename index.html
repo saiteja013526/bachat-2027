@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bachat 2027 — Track Expenses &amp; Save ₹2,00,000</title>
+  <meta name="description" content="Personal expense tracker and savings planner built to help you save at least ₹2,00,000 in 2027 with actionable money-saving tips, daily budgets, and offline home-screen support." />
+  <meta name="theme-color" content="#0e4f2f" id="metaThemeColor" />
+
+  <!-- PWA & Home Screen Meta Tags -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bachat 2027" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Side Rail Navigation -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="Bachat 2027 emblem" class="brand-logo" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">Bachat 2027</span>
+          <span class="brand-sub">₹2L Savings Plan</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary sidebar-add" id="sidebarAddBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add Entry</span>
+      </button>
+
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-item active" data-tab="home" id="sideNavHome">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="ledger" id="sideNavLedger">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span>Expenses</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="insights" id="sideNavInsights">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+          <span>Insights</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="tips" id="sideNavTips">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/></svg>
+          <span>Save Tips</span>
+          <span class="nav-pill" id="activeTipsCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="side-action-btn" id="sidebarInstallBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>Install App</span>
+        </button>
+        <button type="button" class="side-action-btn" id="sidebarSettingsBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <img src="./icons/icon-192.png" alt="Bachat 2027" width="32" height="32" class="brand-logo-sm" />
+            <div>
+              <h1 class="page-title" id="pageTitle">Bachat 2027</h1>
+            </div>
+          </div>
+          <p class="topbar-subtitle" id="topbarSubtitle">Your roadmap to ₹2,00,000 in 2027</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="month-switcher" role="group" aria-label="Select month">
+            <button type="button" class="icon-btn-sm" id="prevMonthBtn" aria-label="Previous month">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="month-label" id="currentMonthLabel">Dec 2026</span>
+            <button type="button" class="icon-btn-sm" id="nextMonthBtn" aria-label="Next month">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.93 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </button>
+          <button type="button" class="icon-btn mobile-only" id="mobileInstallBtn" aria-label="Install app" title="Add to Home Screen">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </button>
+          <button type="button" class="icon-btn mobile-only" id="mobileSettingsBtn" aria-label="Open settings" title="Settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sample Data Banner (dismissible) -->
+      <div class="sample-banner hidden" id="sampleBanner" role="status">
+        <div class="sample-banner-text">
+          <strong>Viewing starter sample data</strong> — explore how your ₹2L plan works, or start fresh with ₹0.
+        </div>
+        <div class="sample-banner-actions">
+          <button type="button" class="btn-chip" id="clearSampleBtn">Start Fresh</button>
+          <button type="button" class="btn-chip-ghost" id="dismissSampleBtn">Keep Exploring</button>
+        </div>
+      </div>
+
+      <!-- Views Container -->
+      <main class="content">
+        <!-- ================= HOME / OVERVIEW ================= -->
+        <section class="view active" id="view-home" aria-label="Savings Overview">
+          <!-- Hero Goal Card -->
+          <div class="hero-card">
+            <div class="hero-ring-wrap">
+              <svg class="goal-ring" viewBox="0 0 180 180" role="img" aria-label="2027 savings goal progress">
+                <circle class="goal-ring-track" cx="90" cy="90" r="76" />
+                <circle class="goal-ring-progress" cx="90" cy="90" r="76" id="goalRingCircle" />
+              </svg>
+              <div class="goal-ring-center">
+                <span class="ring-percent" id="goalPercent">0%</span>
+                <span class="ring-caption">of ₹2L goal</span>
+              </div>
+            </div>
+
+            <div class="hero-details">
+              <div class="hero-eyebrow" id="heroCountdown">2027 Savings Goal</div>
+              <div class="hero-amount-row">
+                <span class="hero-saved" id="heroSavedAmount">₹0</span>
+                <span class="hero-of">saved of <strong id="heroGoalTarget">₹2,00,000</strong></span>
+              </div>
+              <p class="hero-status" id="heroStatusText">Save ₹16,667 every month to hit ₹2L by Dec 2027.</p>
+
+              <div class="hero-pace-grid">
+                <div class="pace-item">
+                  <span class="pace-label">Monthly Target</span>
+                  <span class="pace-value" id="paceMonthly">₹16,667</span>
+                </div>
+                <div class="pace-item">
+                  <span class="pace-label">Weekly Target</span>
+                  <span class="pace-value" id="paceWeekly">₹3,846</span>
+                </div>
+                <div class="pace-item">
+                  <span class="pace-label">Daily Target</span>
+                  <span class="pace-value" id="paceDaily">₹548</span>
+                </div>
+                <div class="pace-item">
+                  <span class="pace-label">Remaining</span>
+                  <span class="pace-value" id="paceRemaining">₹2,00,000</span>
+                </div>
+              </div>
+
+              <div class="hero-actions">
+                <button type="button" class="btn-gold" id="heroAddSavingBtn">+ Add Saving</button>
+                <button type="button" class="btn-hero-ghost" id="heroAddExpenseBtn">Log Expense</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Month KPI Strip -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Income</span>
+              <span class="kpi-value positive" id="kpiIncome">₹0</span>
+              <span class="kpi-sub" id="kpiIncomeSub">This month</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Expenses</span>
+              <span class="kpi-value expense" id="kpiExpense">₹0</span>
+              <span class="kpi-sub" id="kpiExpenseSub">0 entries</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Net Saved</span>
+              <span class="kpi-value" id="kpiSaved">₹0</span>
+              <span class="kpi-sub" id="kpiSavedSub">Goal: ₹16,667/mo</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Safe Daily Spend</span>
+              <span class="kpi-value" id="kpiSafeDaily">₹0</span>
+              <span class="kpi-sub" id="kpiSafeDailySub">Remaining days</span>
+            </article>
+          </div>
+
+          <!-- Smart Tip Spotlight -->
+          <article class="tip-spotlight" id="tipSpotlight">
+            <div class="tip-spotlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/></svg>
+            </div>
+            <div class="tip-spotlight-body">
+              <div class="tip-spotlight-meta">
+                <span class="meta-label" id="spotlightLabel">Smart Tip for Your ₹2L Goal</span>
+                <span class="meta-impact" id="spotlightImpact">Save ~₹2,400/mo</span>
+              </div>
+              <h2 class="tip-spotlight-title" id="spotlightTitle">Pay yourself first on salary day</h2>
+              <p class="tip-spotlight-desc" id="spotlightDesc">Set an automatic transfer of ₹16,667 to a separate savings account or SIP on the 1st of every month.</p>
+            </div>
+            <div class="tip-spotlight-actions">
+              <button type="button" class="btn-secondary btn-sm" id="spotlightNextBtn">Next tip</button>
+              <button type="button" class="btn-text btn-sm" id="spotlightSeeAllBtn">All tips →</button>
+            </div>
+          </article>
+
+          <!-- 2-Column Home Row: 2027 Monthly Roadmap + Milestones -->
+          <div class="split-grid">
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">2027 Monthly Roadmap</h2>
+                  <p class="card-sub">Monthly savings vs ₹16,667 target</p>
+                </div>
+                <span class="card-badge" id="roadmapTotalBadge">0/12 hit</span>
+              </div>
+              <div class="roadmap-chart" id="roadmapChart" aria-label="2027 monthly savings bar chart"></div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Goal Milestones</h2>
+                  <p class="card-sub">Every checkpoint toward ₹2L</p>
+                </div>
+              </div>
+              <div class="milestones-list" id="milestonesList"></div>
+            </section>
+          </div>
+
+          <!-- Recent Activity & Quick Recurring -->
+          <div class="split-grid">
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Recent Activity</h2>
+                  <p class="card-sub" id="recentSub">Latest logged entries</p>
+                </div>
+                <button type="button" class="btn-text" id="viewAllLedgerBtn">View all →</button>
+              </div>
+              <div class="tx-list" id="recentTxList"></div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Monthly Recurring</h2>
+                  <p class="card-sub">One-tap log for fixed bills &amp; SIPs</p>
+                </div>
+                <button type="button" class="btn-text" id="manageRecurringBtn">+ Manage</button>
+              </div>
+              <div class="recurring-list" id="homeRecurringList"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= LEDGER / EXPENSES ================= -->
+        <section class="view" id="view-ledger" aria-label="Expense Ledger">
+          <div class="surface-card ledger-controls-card">
+            <div class="ledger-search-row">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="ledgerSearch" placeholder="Search note, category, UPI..." aria-label="Search transactions" />
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+            </div>
+
+            <div class="filter-bar">
+              <div class="segmented" role="tablist" aria-label="Filter by type" id="ledgerTypeFilter">
+                <button type="button" class="seg-btn active" data-type="all">All</button>
+                <button type="button" class="seg-btn" data-type="expense">Expenses</button>
+                <button type="button" class="seg-btn" data-type="saving">Savings</button>
+                <button type="button" class="seg-btn" data-type="income">Income</button>
+              </div>
+              <select id="ledgerCategoryFilter" class="select-compact" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+              <label class="toggle-chip">
+                <input type="checkbox" id="ledgerAvoidableOnly" />
+                <span>Impulse only</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ledger-summary-strip" id="ledgerSummaryStrip"></div>
+
+          <section class="surface-card">
+            <div class="tx-list" id="fullTxList"></div>
+          </section>
+        </section>
+
+        <!-- ================= INSIGHTS & BUDGETS ================= -->
+        <section class="view" id="view-insights" aria-label="Spending Insights and Budgets">
+          <div class="split-grid">
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Expense Breakdown</h2>
+                  <p class="card-sub" id="donutSub">By category this month</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-svg-wrap" id="donutChartWrap"></div>
+                <div class="donut-legend" id="donutLegend"></div>
+              </div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">50 / 30 / 20 Check</h2>
+                  <p class="card-sub">Needs · Wants · Savings ratio</p>
+                </div>
+              </div>
+              <div class="rule-container" id="rule503020"></div>
+            </section>
+          </div>
+
+          <div class="split-grid">
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">No-Spend &amp; Budget Streak</h2>
+                  <p class="card-sub" id="streakSub">Daily spending discipline this month</p>
+                </div>
+                <span class="card-badge gold" id="streakBadge">0 streak</span>
+              </div>
+              <div class="calendar-heatmap" id="calendarHeatmap"></div>
+              <div class="heatmap-legend">
+                <span><i class="dot dot-nospend"></i> No spend</span>
+                <span><i class="dot dot-under"></i> Under safe limit</span>
+                <span><i class="dot dot-over"></i> Over safe limit</span>
+                <span><i class="dot dot-saving"></i> Saved today</span>
+              </div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Monthly Category Budgets</h2>
+                  <p class="card-sub">Tap a limit to customize caps</p>
+                </div>
+                <button type="button" class="btn-text" id="editBudgetsBtn">Edit caps</button>
+              </div>
+              <div class="budgets-list" id="budgetsList"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= MONEY-SAVING TIPS ================= -->
+        <section class="view" id="view-tips" aria-label="Money Saving Tips and Calculator">
+          <!-- Impact Summary Banner -->
+          <div class="tips-hero">
+            <div class="tips-hero-main">
+              <span class="tips-eyebrow">Your Active Savings Plan</span>
+              <h2 class="tips-hero-value" id="committedSavingsAnnual">₹0 / year</h2>
+              <p class="tips-hero-sub" id="committedSavingsSub">Commit to tips below to stack automated savings toward ₹2,00,000.</p>
+            </div>
+            <div class="tips-hero-meter">
+              <div class="meter-track"><div class="meter-fill" id="committedMeterFill"></div></div>
+              <span class="meter-caption" id="committedMeterLabel">0% of your ₹2,00,000 goal covered by habits</span>
+            </div>
+          </div>
+
+          <!-- Personalized Alerts from Actual Spending -->
+          <section class="surface-card" id="personalizedTipsSection">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Smart Alerts from Your Spending</h2>
+                <p class="card-sub">Auto-generated from your logged expenses</p>
+              </div>
+            </div>
+            <div class="alerts-grid" id="personalizedAlertsGrid"></div>
+          </section>
+
+          <!-- Interactive What-If Calculator -->
+          <section class="surface-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">What-If ₹2L Calculator</h2>
+                <p class="card-sub">See how small daily tweaks unlock lakhs in 2027</p>
+              </div>
+              <div class="calc-result-pill">
+                <span id="whatIfYearly">₹0</span>/yr (<span id="whatIfPct">0%</span> of ₹2L)
+              </div>
+            </div>
+            <div class="whatif-grid">
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="slChai">Skip daily snacks / tea / coffee outside</label>
+                  <strong id="valChai">₹80 / day</strong>
+                </div>
+                <input type="range" id="slChai" min="0" max="400" step="10" value="80" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="slDelivery">Cook instead of food delivery (avg ₹350)</label>
+                  <strong id="valDelivery">2 orders / wk</strong>
+                </div>
+                <input type="range" id="slDelivery" min="0" max="10" step="1" value="2" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="slSub">Cancel unused OTT / app subscriptions</label>
+                  <strong id="valSub">₹500 / mo</strong>
+                </div>
+                <input type="range" id="slSub" min="0" max="3000" step="100" value="500" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <label for="slWeekend">Trim weekend impulse outings</label>
+                  <strong id="valWeekend">₹1,500 / mo</strong>
+                </div>
+                <input type="range" id="slWeekend" min="0" max="10000" step="250" value="1500" />
+              </div>
+            </div>
+            <div class="whatif-footer">
+              <span id="whatIfSummary">Together these free up <strong>₹0/month</strong> — you could reach ₹2,00,000 faster!</span>
+              <button type="button" class="btn-secondary btn-sm" id="logWhatIfSavingBtn">Add 1st month to Savings</button>
+            </div>
+          </section>
+
+          <!-- Savings Challenges -->
+          <section class="surface-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">2027 Savings Challenges</h2>
+                <p class="card-sub">Tap to check off daily progress</p>
+              </div>
+            </div>
+            <div class="challenges-grid" id="challengesGrid"></div>
+          </section>
+
+          <!-- Curated Playbook -->
+          <section class="surface-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Money-Saving Playbook</h2>
+                <p class="card-sub">Practical habits tailored for India (UPI, SIP, bills &amp; festivals)</p>
+              </div>
+            </div>
+            <div class="pill-filters" id="tipsCategoryFilter" role="tablist">
+              <button type="button" class="pill-btn active" data-cat="all">All Tips</button>
+              <button type="button" class="pill-btn" data-cat="quick">Quick Wins</button>
+              <button type="button" class="pill-btn" data-cat="upi">UPI &amp; Impulse</button>
+              <button type="button" class="pill-btn" data-cat="automate">Automate &amp; Grow</button>
+              <button type="button" class="pill-btn" data-cat="food">Food &amp; Bills</button>
+              <button type="button" class="pill-btn" data-cat="lifestyle">Festivals &amp; Travel</button>
+            </div>
+            <div class="tips-grid" id="tipsPlaybookGrid"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bottom-nav-item active" data-tab="home" id="mobNavHome">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="ledger" id="mobNavLedger">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Expenses</span>
+      </button>
+      <button type="button" class="bottom-fab" id="mobileAddFab" aria-label="Add expense, income, or saving">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="insights" id="mobNavInsights">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>Insights</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-tab="tips" id="mobNavTips">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/></svg>
+        <span>Tips</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= QUICK ADD / EDIT MODAL ================= -->
+  <div class="modal-backdrop hidden" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="entryModalTitle">Add Entry</h2>
+        <button type="button" class="icon-btn-sm" data-close="entryModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="entryForm" class="modal-form">
+        <input type="hidden" id="entryId" />
+
+        <div class="type-tabs" role="tablist" aria-label="Entry type">
+          <button type="button" class="type-tab active" data-entry-type="expense" id="typeTabExpense">Expense</button>
+          <button type="button" class="type-tab" data-entry-type="saving" id="typeTabSaving">Save Money</button>
+          <button type="button" class="type-tab" data-entry-type="income" id="typeTabIncome">Income</button>
+        </div>
+
+        <div class="amount-box">
+          <span class="rupee-prefix">₹</span>
+          <input type="number" id="entryAmount" inputmode="decimal" min="1" step="any" placeholder="0" required aria-label="Amount in rupees" />
+        </div>
+
+        <div class="quick-amounts" id="quickAmounts">
+          <button type="button" data-amt="50">+₹50</button>
+          <button type="button" data-amt="100">+₹100</button>
+          <button type="button" data-amt="250">+₹250</button>
+          <button type="button" data-amt="500">+₹500</button>
+          <button type="button" data-amt="1000">+₹1,000</button>
+          <button type="button" data-amt="5000">+₹5,000</button>
+        </div>
+
+        <div class="impact-preview hidden" id="impactPreview"></div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Category</span>
+            <select id="entryCategory" required></select>
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="entryDate" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Payment Mode</span>
+            <select id="entryMethod">
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+              <option value="Cash">Cash</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="Auto-Debit">Auto-Debit / SIP</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Note (optional)</span>
+            <input type="text" id="entryNote" placeholder="e.g. Swiggy lunch, SIP..." maxlength="80" />
+          </label>
+        </div>
+
+        <label class="checkbox-card" id="avoidableField">
+          <input type="checkbox" id="entryAvoidable" />
+          <div>
+            <strong>Could I have skipped this? (Impulse / Want)</strong>
+            <span>Helps Bachat spot savings opportunities toward ₹2L</span>
+          </div>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-danger hidden" id="deleteEntryBtn">Delete</button>
+          <button type="submit" class="btn-primary flex-1" id="saveEntryBtn">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= INSTALL TO HOME SCREEN MODAL ================= -->
+  <div class="modal-backdrop hidden" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="installModalTitle">Use on Your Home Screen</h2>
+        <button type="button" class="icon-btn-sm" data-close="installModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="install-preview">
+        <img src="./icons/icon-192.png" alt="Bachat 2027 icon" width="56" height="56" />
+        <div>
+          <strong>Bachat 2027</strong>
+          <p>Runs full-screen like a native app and works offline with all your data saved privately on your device.</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary w-full hidden" id="nativeInstallBtn">Install Bachat 2027 Now</button>
+
+      <div class="install-steps-card">
+        <h3>Android (Chrome / Edge / Brave)</h3>
+        <ol>
+          <li>Open the hosted HTTPS link in Chrome.</li>
+          <li>Tap the <strong>⋮ Menu</strong> button in the top-right corner.</li>
+          <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+          <li>Tap <strong>Install</strong> — the emerald ₹ icon appears on your home screen.</li>
+        </ol>
+      </div>
+
+      <div class="install-steps-card">
+        <h3>iPhone / iPad (Safari)</h3>
+        <ol>
+          <li>Open the hosted HTTPS link in <strong>Safari</strong>.</li>
+          <li>Tap the <strong>Share</strong> icon (square with upward arrow).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> in the top-right corner.</li>
+        </ol>
+      </div>
+      <p class="install-note" id="installStatusNote">Tip: Export a JSON backup from Settings occasionally if you switch phones.</p>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Goal &amp; App Settings</h2>
+        <button type="button" class="icon-btn-sm" data-close="settingsModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" class="modal-form">
+        <label class="field">
+          <span>Your Name (optional)</span>
+          <input type="text" id="setName" placeholder="e.g. Rohan" maxlength="40" />
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>2027 Savings Goal (₹)</span>
+            <input type="number" id="setGoal" min="1000" step="1000" required />
+          </label>
+          <label class="field">
+            <span>Goal Year</span>
+            <select id="setGoalYear">
+              <option value="2027">2027 (₹2L Target)</option>
+              <option value="2026">2026</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Expected Monthly Income (₹)</span>
+            <input type="number" id="setIncome" min="0" step="500" required />
+          </label>
+          <label class="field">
+            <span>Starting Saved Balance (₹)</span>
+            <input type="number" id="setOpening" min="0" step="500" value="0" />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary w-full">Save Settings</button>
+      </form>
+
+      <div class="divider"></div>
+      <div class="data-actions">
+        <h3>Data &amp; Backup (Stored Offline)</h3>
+        <div class="data-btn-grid">
+          <button type="button" class="btn-secondary btn-sm" id="exportJsonBtn">Backup JSON</button>
+          <label class="btn-secondary btn-sm file-btn">
+            Restore JSON
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn-secondary btn-sm" id="loadSampleBtn">Load Sample Data</button>
+          <button type="button" class="btn-danger-outline btn-sm" id="resetAllBtn">Reset to ₹0</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RECURRING ITEMS MODAL ================= -->
+  <div class="modal-backdrop hidden" id="recurringModal" role="dialog" aria-modal="true" aria-labelledby="recurringModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="recurringModalTitle">Monthly Recurring Items</h2>
+        <button type="button" class="icon-btn-sm" data-close="recurringModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="recurringForm" class="recurring-form">
+        <div class="form-row">
+          <input type="text" id="recTitle" placeholder="Name (e.g. Rent, SIP, WiFi)" required maxlength="40" />
+          <input type="number" id="recAmount" placeholder="₹ Amount" min="1" step="any" required />
+        </div>
+        <div class="form-row">
+          <select id="recType">
+            <option value="expense">Expense</option>
+            <option value="saving">Saving / SIP</option>
+            <option value="income">Income</option>
+          </select>
+          <select id="recCategory"></select>
+        </div>
+        <button type="submit" class="btn-primary btn-sm w-full">+ Add Recurring Item</button>
+      </form>
+      <div class="recurring-modal-list" id="recurringModalList"></div>
+    </div>
+  </div>
+
+  <!-- ================= BUDGETS MODAL ================= -->
+  <div class="modal-backdrop hidden" id="budgetsModal" role="dialog" aria-modal="true" aria-labelledby="budgetsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="budgetsModalTitle">Monthly Category Caps</h2>
+        <button type="button" class="icon-btn-sm" data-close="budgetsModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="budgetsForm" class="modal-form">
+        <div id="budgetsFields" class="budgets-fields-grid"></div>
+        <button type="submit" class="btn-primary w-full">Save Category Budgets</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage">Saved</span>
+    <button type="button" class="toast-undo hidden" id="toastUndoBtn">Undo</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
